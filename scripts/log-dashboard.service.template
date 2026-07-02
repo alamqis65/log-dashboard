@@ -1,0 +1,21 @@
+[Unit]
+Description=Signal Log Dashboard (__APP_NAME__)
+After=network.target
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+WorkingDirectory=__APP_DIR__
+Environment=NODE_ENV=production
+Environment=PORT=__PORT__
+ExecStart=/usr/bin/env npm run start -- -p __PORT__
+Restart=on-failure
+RestartSec=3
+# Keep the process from taking the whole box down if the log firehose spikes.
+MemoryMax=512M
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=__APP_NAME__
+
+[Install]
+WantedBy=multi-user.target
