@@ -61,7 +61,9 @@ systemctl --no-pager status "$APP_NAME" || true
 
 echo
 echo "Done. The dashboard should be live at:  http://<this-machine>:${PORT}"
-echo "Ingest logs by POSTing to:              http://<this-machine>:${PORT}/api/logs"
+echo "Logs tab ingests at:                    http://<this-machine>:${PORT}/api/logs"
+echo "AI Requests tab ingests at:              http://<this-machine>:${PORT}/api/ai-logs"
+echo "  (uses the Postgres connection in .env - table is created automatically on first request)"
 echo
 echo "Useful commands:"
 echo "  systemctl status $APP_NAME"

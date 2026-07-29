@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import NavTabs from '../components/NavTabs';
 import FilterBar from '../components/FilterBar';
 import StatsRow from '../components/StatsRow';
 import LogRow from '../components/LogRow';
@@ -164,6 +165,7 @@ export default function Dashboard() {
           <span className="brand-dot" />
           SIGNAL
         </div>
+        <NavTabs active="logs" />
         <div className="conn-status">
           <span className={`conn-dot ${connected ? 'live' : 'down'}`} />
           {connected ? 'live' : 'reconnecting…'}

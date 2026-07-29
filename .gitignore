@@ -2,3 +2,5 @@ node_modules/
 .next/
 data/logs.jsonl
 *.log
+.env
+.env.local
